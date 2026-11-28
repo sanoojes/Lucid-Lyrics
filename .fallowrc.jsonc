@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "entry": ["src/app.{ts,tsx,js,jsx}", "src/main.{ts,tsx,js,jsx}", "spice.config.ts"],
+  "workspaces": {
+    "patterns": [
+      "packages/arabic-transliteration",
+      "packages/armenian-transliteration",
+      "packages/hebrew-transliteration",
+      "packages/gothic-transliteration",
+      "packages/persian-transliteration",
+      "packages/urdu-transliteration",
+    ],
+  },
+  "duplicates": {
+    // Hide pair-only clones; focus on widespread copy-paste
+    // worth refactoring. Lower to 2 to report every duplicate pair.
+    "minOccurrences": 3,
+    // Common additions (uncomment to enable):
+    // "ignore": [
+    //   "**/lib/**",          // for repos that publish transpiled output to lib/
+    //   "**/legacy/**",       // for repos with legacy-build artifacts
+    //   "**/__generated__/**", // Relay, GraphQL Code Generator
+    //   "**/generated/**"     // OpenAPI, Protobuf codegen
+    // ]
+  },
+  "rules": {
+    "unused-dependencies": "warn",
+  },
+}
