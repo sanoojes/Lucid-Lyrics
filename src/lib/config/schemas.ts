@@ -136,7 +136,7 @@ export const BlurmapModeSchema = picklist([
   "custom",
 ]);
 export const CustomBlurmapSchema = array(number());
-export const ProvidersSchema = array(picklist(["user", "spicy", "amll", "lrclib", "spotify"]));
+export const ProvidersSchema = array(picklist(["user", "lrcred", "amll", "lrclib", "spotify"]));
 
 export const CacheSettingsSchema = object({
   ttlDays: number(),

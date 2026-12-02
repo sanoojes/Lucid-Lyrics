@@ -696,6 +696,12 @@ $floating-transition:
 
     &.provider {
       font-size: v.$fs-sm;
+
+      .provider-link {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
     }
   }
 }

@@ -52,6 +52,12 @@ export interface TTMLMetadata {
     translations?: unknown;
     songwriters?: { songwriter?: string | string[] };
   };
+  sourceMetadata?: {
+    leadingSilence?: string;
+    translations?: unknown;
+    songwriters?: { songwriter?: string | string[] };
+    audio?: { lyricOffset?: string; role?: string };
+  };
   "amll:meta"?: { key?: string; value?: string } | { key?: string; value?: string }[];
 }
 
@@ -62,8 +68,10 @@ export interface TTMLHead {
 export interface TTML {
   xmlns?: string;
   "xmlns:itunes"?: string;
+  "xmlns:lrc"?: string;
   "xmlns:ttm"?: string;
   "itunes:timing"?: string;
+  "lrc:timing"?: string;
   "xml:lang"?: string;
   head?: TTMLHead;
   body?: TTMLBody;
@@ -81,11 +89,20 @@ export function toArray<T>(value: T | T[] | undefined): T[] {
 
 export const parseTime = (timeStr: string | undefined): number => {
   if (!timeStr) return 0;
-  const colonIdx = timeStr.indexOf(":");
-  if (colonIdx === -1) return parseFloat(timeStr);
+  const firstColon = timeStr.indexOf(":");
+  if (firstColon === -1) return parseFloat(timeStr);
 
-  const mins = parseInt(timeStr.slice(0, colonIdx), 10);
-  const secStart = colonIdx + 1;
+  const lastColon = timeStr.lastIndexOf(":");
+  let hours = 0;
+  let mins: number;
+  if (firstColon !== lastColon) {
+    hours = parseInt(timeStr.slice(0, firstColon), 10);
+    mins = parseInt(timeStr.slice(firstColon + 1, lastColon), 10);
+  } else {
+    mins = parseInt(timeStr.slice(0, firstColon), 10);
+  }
+
+  const secStart = lastColon + 1;
   const secLen = timeStr.length - secStart;
 
   let seconds = 0;
@@ -105,7 +122,7 @@ export const parseTime = (timeStr: string | undefined): number => {
       seconds = seconds * 10 + (c - 48);
     }
   }
-  return mins * 60 + seconds;
+  return hours * 3600 + mins * 60 + seconds;
 };
 
 const BOUNDARY_END_REGEX = /[\s,.!?;:—]+$/;
@@ -119,8 +136,10 @@ export function checkIsWordBoundary(rawText: string, nextRawText: string | null)
 }
 
 export function extractSongwriters(metadata: TTMLMetadata | undefined): string[] {
-  if (!metadata?.iTunesMetadata?.songwriters?.songwriter) return [];
-  const songwriters = metadata.iTunesMetadata.songwriters.songwriter;
+  const songwriters =
+    metadata?.iTunesMetadata?.songwriters?.songwriter ??
+    metadata?.sourceMetadata?.songwriters?.songwriter;
+  if (!songwriters) return [];
   return Array.isArray(songwriters) ? songwriters : [songwriters];
 }
 

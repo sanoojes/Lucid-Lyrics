@@ -1,13 +1,15 @@
 import { XMLParser } from "fast-xml-parser";
-import type { Lyrics } from "~/lib/api/types";
+
+import { parseAmll } from "~/lib/ttml/parse/amll";
+import { parseApple } from "~/lib/ttml/parse/apple";
 import {
   type ParseOptions,
   type ParseResult,
   type TTMLRoot,
   toArray,
 } from "~/lib/ttml/parse/utils";
-import { parseApple } from "~/lib/ttml/parse/apple";
-import { parseAmll } from "~/lib/ttml/parse/amll";
+
+import type { Lyrics } from "~/lib/api/types";
 
 const TIMING_VALID = new Set(["None", "Line", "Word"]);
 
@@ -23,8 +25,7 @@ export function parse(ttml: string, options: ParseOptions = { mode: "apple" }): 
   let parsed: TTMLRoot;
 
   try {
-    const cleanTtml =
-      options.mode === "amll" ? ttml.replace(/<\/span>(\s+)<span/g, "$1</span><span") : ttml;
+    const cleanTtml = ttml.replace(/<\/span>(\s+)<span/g, "$1</span><span");
     parsed = parser.parse(cleanTtml);
   } catch (e) {
     return {
@@ -38,7 +39,7 @@ export function parse(ttml: string, options: ParseOptions = { mode: "apple" }): 
     return { error: "Missing root <tt> element", success: false };
   }
 
-  let timing = tt["itunes:timing"];
+  let timing = tt["itunes:timing"] || tt["lrc:timing"];
   if (options.mode === "amll") {
     timing = "Syllable";
   } else {

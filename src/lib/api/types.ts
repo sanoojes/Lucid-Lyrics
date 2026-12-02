@@ -37,6 +37,8 @@ type FetchData = {
   title?: string;
   album?: string;
   artist?: string;
+  artists?: string[];
+  isrc?: string;
 
   /**
    * Duration in ms
@@ -97,6 +99,7 @@ type CommonStates = {
   NeedsRomanization: boolean;
   IsRTL?: boolean;
   Provider: LyricsProviders;
+  ProviderUrl?: string;
 
   /**
    * Only for lyrics fetch from AMLL(Apple Music Like Lyrics)

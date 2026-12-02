@@ -1,14 +1,3 @@
-import type {
-  LineContent,
-  LineData,
-  Lyrics,
-  StaticData,
-  StaticLine,
-  Syllable,
-  SyllableContent,
-  SyllableData,
-  VocalPart,
-} from "~/lib/api/types";
 import {
   type TTMLP,
   type TTMLRoot,
@@ -20,6 +9,18 @@ import {
   parseTime,
   toArray,
 } from "~/lib/ttml/parse/utils";
+
+import type {
+  LineContent,
+  LineData,
+  Lyrics,
+  StaticData,
+  StaticLine,
+  Syllable,
+  SyllableContent,
+  SyllableData,
+  VocalPart,
+} from "~/lib/api/types";
 
 export function parseAppleSyllableLine(
   p: TTMLP,
@@ -92,7 +93,8 @@ export function parseApple(ttml: TTMLRoot, timing: string): Lyrics {
   const songwriters = extractSongwriters(metadata);
   const agents = extractAgents(metadata);
   const { spotifyId, artists } = extractAppleMetaData(metadata);
-  const timeOffset = tt?.audio?.lyricOffset ? parseFloat(tt.audio.lyricOffset) : 0.04;
+  const rawOffset = tt?.audio?.lyricOffset ?? metadata?.sourceMetadata?.audio?.lyricOffset;
+  const timeOffset = rawOffset !== undefined ? parseFloat(rawOffset) : 0.04;
   const divs = toArray(tt?.body?.div);
 
   if (timing === "None") {

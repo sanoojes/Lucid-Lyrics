@@ -136,7 +136,8 @@ export const dict: Dict = {
   "configImport.empty": "Конфигурация пуста - сначала вставьте её или откройте файл",
   "configImport.invalid": "Неверная конфигурация - невозможно импортировать",
   "configImport.jsonSyntaxError": "Неверный JSON - проверьте пропущенные запятые или скобки",
-  "configImport.migratable": "Можно мигрировать - недостающие настройки будут взяты из текущей конфигурации",
+  "configImport.migratable":
+    "Можно мигрировать - недостающие настройки будут взяты из текущей конфигурации",
   "configImport.valid": "Конфигурация валидна - готова к импорту",
   "fullscreen.enter": "Полноэкранные тексты",
   "fullscreen.floatingPosition": "Позиция Плавающего Управления",
@@ -177,7 +178,7 @@ export const dict: Dict = {
   "lyrics.hideScrollbarDesc": "Скрыть полосу прокрутки текстов песен",
   "lyrics.minProviderWarning": "Требуется как минимум один поставщик",
   "lyrics.provider": "Поставщик текстов",
-  "lyrics.provider.spicy": "Spicy",
+  "lyrics.provider.lrcred": "lrc.red",
   "lyrics.provider.spotify": "Spotify",
   "lyrics.providerOrder": "Порядок Поставщиков",
   "lyrics.providerOrderDesc": "Перетащите для изменения порядка поставщиков текстов",

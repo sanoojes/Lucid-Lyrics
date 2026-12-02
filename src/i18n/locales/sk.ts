@@ -137,7 +137,8 @@ export const dict: Dict = {
   "configImport.empty": "Konfigurácia je prázdna - najprv vložte alebo otvorte súbor konfigurácie",
   "configImport.invalid": "Neplatná konfigurácia - nedá sa importovať",
   "configImport.jsonSyntaxError": "Neplatný JSON - skontrolujte chýbajúce čiarky alebo zátvorky",
-  "configImport.migratable": "Dá sa migrovať - chýbajúce nastavenia sa doplnia z vašej aktuálnej konfigurácie",
+  "configImport.migratable":
+    "Dá sa migrovať - chýbajúce nastavenia sa doplnia z vašej aktuálnej konfigurácie",
   "configImport.valid": "Platná konfigurácia - pripravená na import",
   "fullscreen.enter": "Celá obrazovka",
   "fullscreen.floatingPosition": "Poloha plávajúcich ovládacích prvkov",
@@ -179,7 +180,7 @@ export const dict: Dict = {
   "lyrics.hideScrollbarDesc": "Skryť posuvník textov piesne",
   "lyrics.minProviderWarning": "Je potrebný aspoň jeden poskytovateľ",
   "lyrics.provider": "Poskytovateľ textu piesne",
-  "lyrics.provider.spicy": "Spicy",
+  "lyrics.provider.lrcred": "lrc.red",
   "lyrics.provider.spotify": "Spotify",
   "lyrics.providerOrder": "Poradie poskytovateľov",
   "lyrics.providerOrderDesc": "Presunutím zmeníte poradie poskytovateľov textov skladieb",

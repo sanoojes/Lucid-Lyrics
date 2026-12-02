@@ -1,9 +1,9 @@
-import { LyricsAPI } from "~/lib/api";
 import { fetchAMLL } from "~/api/amll";
-import { fetchUser } from "~/api/user";
-import { fetchSpicy } from "~/api/spicy";
 import { fetchLRCLIB } from "~/api/lrclib";
+import { fetchLRCRed } from "~/api/lrcred";
 import { fetchSpotify } from "~/api/spotify";
+import { fetchUser } from "~/api/user";
+import { LyricsAPI } from "~/lib/api";
 import { logger } from "~/utils/logger";
 
 const API = new LyricsAPI([
@@ -14,9 +14,9 @@ const API = new LyricsAPI([
     supports: ["local", "audio"],
   },
   {
-    fetch: fetchSpicy,
-    id: "spicy",
-    supports: ["audio"],
+    fetch: fetchLRCRed,
+    id: "lrcred",
+    supports: ["local", "audio"],
   },
   {
     fetch: fetchAMLL,

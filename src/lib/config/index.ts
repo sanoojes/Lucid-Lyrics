@@ -1,17 +1,19 @@
 import { safeParse, type BaseIssue } from "valibot";
-import { ConfigFileSchema, ConfigSchema, type Config } from "~/lib/config/schemas";
-import deepmerge from "~/utils/deepmerge";
+
+import { DEFAULT_PROVIDER_ORDER, migrateProviderOrder } from "~/constants";
 import { APP_NAME, APP_VERSION } from "~/constants/versions";
-import { $widget } from "~/stores/widget";
+import { $locale } from "~/i18n";
+import { ConfigFileSchema, ConfigSchema, type Config } from "~/lib/config/schemas";
+import { $background } from "~/stores/background";
+import { $cache_settings, $developer_mode, $ttml_maker_mode } from "~/stores/dev";
+import { $blurmap_mode, $custom_blurmap, $providers } from "~/stores/lyrics";
 import { $npb_state } from "~/stores/npb";
 import { $npv_state } from "~/stores/npv";
 import { $page_state, $fullscreen_state } from "~/stores/page";
-import { $background } from "~/stores/background";
 import { $pip_state } from "~/stores/picture-in-picture";
-import { $blurmap_mode, $custom_blurmap, $providers } from "~/stores/lyrics";
-import { $cache_settings, $developer_mode, $ttml_maker_mode } from "~/stores/dev";
 import { $ttml_mode } from "~/stores/ttml";
-import { $locale } from "~/i18n";
+import { $widget } from "~/stores/widget";
+import deepmerge from "~/utils/deepmerge";
 
 function readConfig(): Config {
   return {
@@ -144,8 +146,11 @@ export function prepareImport(fileContent: string): ConfigImportResult {
 
   const rawConfig =
     typeof parsed.config === "object" && parsed.config !== null && !Array.isArray(parsed.config)
-      ? parsed.config
+      ? { ...(parsed.config as Record<string, unknown>) }
       : {};
+  if ("providers" in rawConfig) {
+    rawConfig.providers = migrateProviderOrder(rawConfig.providers, DEFAULT_PROVIDER_ORDER);
+  }
   const merged = deepmerge(readConfig(), rawConfig);
   const validated = safeParse(ConfigSchema, merged);
 

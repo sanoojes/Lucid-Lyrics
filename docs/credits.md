@@ -23,6 +23,6 @@ Lucid Lyrics is powered by these amazing open-source projects:
 - [**Spicetify CLI**](https://spicetify.app/docs/getting-started)
 - [**Spicetify Creator**](https://gitlab.com/sanoojes/spicetify-creator)
 - [**Solid.js**](https://www.solidjs.com/)
-- [**Spicy Lyrics**](https://spicylyrics.org)
+- [**lrc.red**](https://lrc.red)
 - [**Nanostores**](https://github.com/nanostores/nanostores)
 - [**TypeScript**](https://www.typescriptlang.org/)

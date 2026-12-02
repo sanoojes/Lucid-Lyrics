@@ -136,7 +136,8 @@ export const dict: Dict = {
   "configImport.empty": "The config is empty - paste or open a config file first",
   "configImport.invalid": "Invalid config - cannot be imported",
   "configImport.jsonSyntaxError": "Invalid JSON - check for missing commas or brackets",
-  "configImport.migratable": "Migratable - missing settings will be filled from your current config",
+  "configImport.migratable":
+    "Migratable - missing settings will be filled from your current config",
   "configImport.valid": "Valid config - ready to import",
   "fullscreen.enter": "Enter fullscreen",
   "fullscreen.floatingPosition": "Floating Control Position",
@@ -177,7 +178,7 @@ export const dict: Dict = {
   "lyrics.hideScrollbarDesc": "Hide the lyrics scrollbar",
   "lyrics.minProviderWarning": "At least one provider is required",
   "lyrics.provider": "Lyrics Provider",
-  "lyrics.provider.spicy": "Spicy",
+  "lyrics.provider.lrcred": "lrc.red",
   "lyrics.provider.spotify": "Spotify",
   "lyrics.providerOrder": "Provider Order",
   "lyrics.providerOrderDesc": "Drag to reorder lyrics providers",

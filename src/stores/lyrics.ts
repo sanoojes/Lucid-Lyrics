@@ -1,9 +1,10 @@
+import { atom, computed } from "nanostores";
+
+import { DEFAULT_PROVIDER_ORDER, type LyricsProviders, migrateProviderOrder } from "~/constants";
 import { type APIStatus, type FetchOptions } from "~/lib/api/types";
+import { getName } from "~/stores/persist";
 import { $player_data } from "~/stores/player";
 import { persistentJSON } from "~/utils/nanostores";
-import { atom, computed } from "nanostores";
-import { getName } from "~/stores/persist";
-import { DEFAULT_PROVIDER_ORDER, type LyricsProviders } from "~/constants";
 
 export type BlurmapMode = "default" | "minimal" | "smooth" | "heavy" | "none" | "custom";
 
@@ -59,11 +60,28 @@ export const $lyrics_query = computed($player_data, (player) => {
     return sub;
   })();
 
+  const metaArtists = Object.entries(meta)
+    .filter(([key, value]) => /^artist_name(?::\d+)?$/.test(key) && typeof value === "string")
+    .map(([, name]) => name as string);
+  const trackArtists = player?.artists?.map((a) => a.name).filter(Boolean) ?? [];
+  const artists = Array.from(new Set([...trackArtists, ...metaArtists]));
+
+  const metaRecord = meta as Record<string, unknown>;
+  const playerRecord = player as Record<string, unknown>;
+  const externalIds = playerRecord?.external_ids as Record<string, unknown> | undefined;
+  const rawIsrc =
+    (typeof metaRecord?.isrc === "string" && metaRecord.isrc) ||
+    (typeof externalIds?.isrc === "string" && externalIds.isrc) ||
+    undefined;
+  const isrc = rawIsrc ? rawIsrc.replace(/-/g, "").trim().toUpperCase() || undefined : undefined;
+
   return {
     data: {
       album: meta?.album_title,
       artist: meta?.artist_name,
+      artists,
       duration: Number(meta?.duration ?? 0),
+      isrc,
       title: meta?.title,
     },
     id: split[2],
@@ -79,6 +97,15 @@ export const $providers = persistentJSON<LyricsProviders[]>(
   getName("providers"),
   DEFAULT_PROVIDER_ORDER,
 );
+
+const initialProviders = $providers.get();
+const migratedProviders = migrateProviderOrder(initialProviders, DEFAULT_PROVIDER_ORDER);
+if (
+  migratedProviders.length !== initialProviders.length ||
+  migratedProviders.some((p, idx) => p !== initialProviders[idx])
+) {
+  $providers.set(migratedProviders);
+}
 
 export function resetProviders() {
   $providers.set(DEFAULT_PROVIDER_ORDER);

@@ -138,7 +138,8 @@ export const dict: Dict = {
     "La configuración está vacía - pega o abre un archivo de configuración primero",
   "configImport.invalid": "Configuración no válida - no se puede importar",
   "configImport.jsonSyntaxError": "JSON no válido - revise las comas o corchetes faltantes",
-  "configImport.migratable": "Migrable - los ajustes faltantes se rellenarán con tu configuración actual",
+  "configImport.migratable":
+    "Migrable - los ajustes faltantes se rellenarán con tu configuración actual",
   "configImport.valid": "Configuración válida - lista para importar",
   "fullscreen.enter": "Pantalla completa",
   "fullscreen.floatingPosition": "Posición del Control Flotante",
@@ -179,7 +180,7 @@ export const dict: Dict = {
   "lyrics.hideScrollbarDesc": "Ocultar la barra de desplazamiento de las letras",
   "lyrics.minProviderWarning": "Se requiere al menos un proveedor",
   "lyrics.provider": "Proveedor de Letras",
-  "lyrics.provider.spicy": "Spicy",
+  "lyrics.provider.lrcred": "lrc.red",
   "lyrics.provider.spotify": "Spotify",
   "lyrics.providerOrder": "Orden de Proveedores",
   "lyrics.providerOrderDesc": "Arrastra para reordenar los proveedores de letras",

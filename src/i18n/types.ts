@@ -93,7 +93,7 @@ export type Dict = {
   "bg.rotationSpeedDesc": string;
   "lyrics.title": string;
   "lyrics.provider": string;
-  "lyrics.provider.spicy": string;
+  "lyrics.provider.lrcred": string;
   "lyrics.provider.spotify": string;
   "widget.title": string;
   "widget.variant": string;
